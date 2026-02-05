@@ -1,0 +1,43 @@
+{
+  "name": "minimax-api",
+  "version": "1.0.0",
+  "description": "使用 MiniMax API 进行文本生成和代码编写（兼容 Anthropic API 格式）",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node index.js --prompt 'Hello' --help"
+  },
+  "keywords": ["minimax", "api", "text-generation", "code-generation"],
+  "author": "",
+  "license": "MIT",
+  "openclaw": {
+    "skills": {
+      "minimax-api": {
+        "command": "minimax-api",
+        "description": "调用 MiniMax API 进行文本生成和代码编写",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "description": "用户输入"
+            },
+            "model": {
+              "type": "string",
+              "description": "模型名称 (MiniMax-M2.1, MiniMax-M2.1-lightning, MiniMax-M2)"
+            },
+            "system": {
+              "type": "string",
+              "description": "系统提示词"
+            },
+            "stream": {
+              "type": "boolean",
+              "description": "启用流式输出"
+            }
+          },
+          "required": ["prompt"]
+        }
+      }
+    }
+  }
+}
